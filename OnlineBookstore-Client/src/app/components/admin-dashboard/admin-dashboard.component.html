@@ -1,0 +1,142 @@
+<div class="page-container">
+  <div class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <div class="admin-tabs">
+      <button class="btn btn-sm" [ngClass]="activeTab === 'books' ? 'btn-primary' : 'btn-outline'" (click)="setTab('books')">Books</button>
+      <button class="btn btn-sm" [ngClass]="activeTab === 'users' ? 'btn-primary' : 'btn-outline'" (click)="setTab('users')">Users</button>
+    </div>
+    <button class="btn btn-primary" (click)="openAddForm()" *ngIf="activeTab === 'books' && !showForm">+ Add New Book</button>
+  </div>
+
+  <!-- BOOK MANAGEMENT -->
+  <ng-container *ngIf="activeTab === 'books'">
+    <div *ngIf="showForm" class="glass-panel form-panel">
+      <h2>{{ isEditMode ? 'Edit Book' : 'Add New Book' }}</h2>
+      <form (ngSubmit)="saveBook()">
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" name="title" [(ngModel)]="currentBook.title" required>
+          </div>
+          <div class="form-group flex-1">
+            <label class="form-label">Author</label>
+            <input type="text" class="form-control" name="author" [(ngModel)]="currentBook.author" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label class="form-label">Price</label>
+            <input type="number" class="form-control" name="price" [(ngModel)]="currentBook.price" step="0.01" required>
+          </div>
+          <div class="form-group flex-2">
+            <label class="form-label">Image URL</label>
+            <input type="text" class="form-control" name="imageUrl" [(ngModel)]="currentBook.imageUrl">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" name="description" [(ngModel)]="currentBook.description" rows="3"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" (click)="cancelForm()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Book</button>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="!showForm && loading" class="text-center loading-state">
+      <div class="spinner"></div>
+      <p>Loading inventory...</p>
+    </div>
+
+    <div *ngIf="!showForm && !loading" class="glass-panel table-panel">
+      <h2>Book Inventory</h2>
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cover</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let book of books">
+              <td>#{{ book.id }}</td>
+              <td>
+                <img [src]="book.imageUrl || 'https://via.placeholder.com/50x75'" alt="Cover" class="thumb">
+              </td>
+              <td class="font-medium">{{ book.title }}</td>
+              <td>{{ book.author }}</td>
+              <td>${{ book.price | number:'1.2-2' }}</td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn btn-sm btn-outline" (click)="openEditForm(book)">Edit</button>
+                  <button class="btn btn-sm text-danger" (click)="deleteBook(book.id)">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="books.length === 0">
+              <td colspan="6" class="text-center" style="padding: 2rem;">No books found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- USER MANAGEMENT -->
+  <ng-container *ngIf="activeTab === 'users'">
+    <div *ngIf="loading" class="text-center loading-state">
+      <div class="spinner"></div>
+      <p>Loading users...</p>
+    </div>
+
+    <div *ngIf="!loading" class="glass-panel table-panel">
+      <h2>User Management</h2>
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Joined Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td>#{{ user.id }}</td>
+              <td class="font-medium">{{ user.username }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <select [value]="user.role" (change)="updateUserRole(user, $event)" class="form-control" style="width: auto; padding: 4px 8px; font-size: 0.9rem;">
+                  <option value="User">User</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </td>
+              <td>{{ user.createdAt | date:'shortDate' }}</td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn btn-sm text-danger" (click)="deleteUser(user.id)">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="users.length === 0">
+              <td colspan="6" class="text-center" style="padding: 2rem;">No users found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </ng-container>
+
+</div>

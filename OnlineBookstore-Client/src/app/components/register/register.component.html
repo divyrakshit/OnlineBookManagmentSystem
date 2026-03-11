@@ -1,0 +1,78 @@
+<div class="auth-wrapper">
+  <div class="glass-panel auth-card">
+    <div class="auth-header text-center">
+      <h2>Create an Account</h2>
+      <p>Join Readopia and discover new books</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+      <div class="form-group">
+        <label for="username" class="form-label">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          class="form-control" 
+          [(ngModel)]="username" 
+          required 
+          placeholder="johndoe"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          class="form-control" 
+          [(ngModel)]="email" 
+          required 
+          placeholder="you@example.com"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          class="form-control" 
+          [(ngModel)]="password" 
+          required 
+          placeholder="••••••••"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="role" class="form-label">Account Type</label>
+        <select 
+          id="role" 
+          name="role" 
+          class="form-control" 
+          [(ngModel)]="role" 
+          required
+        >
+          <option value="User">Regular User</option>
+          <option value="Admin">Administrator</option>
+        </select>
+        <small class="text-muted" style="display:block; margin-top:5px; font-size: 0.8rem;">
+          (In a real app, Admin registration would be restricted)
+        </small>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-text mb-3">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="!registerForm.form.valid">
+        Sign Up
+      </button>
+    </form>
+
+    <div class="auth-footer text-center">
+      <p>Already have an account? <a routerLink="/login" class="auth-link">Log in</a></p>
+    </div>
+  </div>
+</div>

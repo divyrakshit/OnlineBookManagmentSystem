@@ -1,0 +1,48 @@
+<div class="auth-wrapper">
+  <div class="glass-panel auth-card">
+    <div class="auth-header text-center">
+      <h2>Welcome Back</h2>
+      <p>Log in to your Readopia account</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          class="form-control" 
+          [(ngModel)]="email" 
+          required 
+          placeholder="you@example.com"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          class="form-control" 
+          [(ngModel)]="password" 
+          required 
+          placeholder="••••••••"
+        >
+      </div>
+
+      <div *ngIf="errorMessage" class="error-text mb-3">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="!loginForm.form.valid">
+        Log In
+      </button>
+    </form>
+
+    <div class="auth-footer text-center">
+      <p>Don't have an account? <a routerLink="/register" class="auth-link">Sign up</a></p>
+    </div>
+  </div>
+</div>

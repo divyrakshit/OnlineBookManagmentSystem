@@ -1,0 +1,59 @@
+<div class="page-container">
+  <div class="header-section text-center">
+    <h1>Your Shopping Cart</h1>
+    <p>Review the books you've selected before checking out.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-state text-center">
+    <div class="spinner"></div>
+    <p>Loading your cart...</p>
+  </div>
+
+  <div *ngIf="error" class="error-state text-center">
+    <p class="error-text">{{ error }}</p>
+    <a routerLink="/login" class="btn btn-primary" style="margin-top: 1rem;">Go to Login</a>
+  </div>
+
+  <div *ngIf="!loading && !error && cartItems.length === 0" class="empty-state text-center">
+    <h3>Your cart is empty</h3>
+    <p>Looks like you haven't added any books yet.</p>
+    <a routerLink="/books" class="btn btn-primary" style="margin-top: 1.5rem;">Browse Books</a>
+  </div>
+
+  <div *ngIf="!loading && !error && cartItems.length > 0" class="cart-content">
+    <div class="cart-items glass-panel">
+      <div *ngFor="let item of cartItems" class="cart-item">
+        <img [src]="item.imageUrl || 'https://via.placeholder.com/150x225?text=No+Cover'" [alt]="item.title" class="cart-item-img">
+        <div class="cart-item-details">
+          <h3 class="item-title"><a [routerLink]="['/books', item.bookId]">{{ item.title }}</a></h3>
+          <p class="item-author">By {{ item.author }}</p>
+          <div class="item-actions">
+            <span class="item-qty">Qty: {{ item.quantity }}</span>
+            <button class="btn btn-text text-danger" (click)="removeItem(item.id)">Remove</button>
+          </div>
+        </div>
+        <div class="cart-item-price">
+          ${{ (item.price * item.quantity) | number:'1.2-2' }}
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary glass-panel">
+      <h2>Order Summary</h2>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>${{ cartTotal | number:'1.2-2' }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>Free</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row total-row">
+        <span>Total</span>
+        <span>${{ cartTotal | number:'1.2-2' }}</span>
+      </div>
+      <button class="btn btn-primary btn-block btn-lg" style="margin-top: 2rem;">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>

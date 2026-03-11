@@ -1,0 +1,30 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="navbar-brand">
+      <span class="logo-icon">📚</span>
+      Readopia
+    </a>
+    
+    <div class="navbar-links">
+      <a routerLink="/books" routerLinkActive="active" class="nav-link">Explore Books</a>
+      <a routerLink="/admin" routerLinkActive="active" class="nav-link" *ngIf="authService.getUserRole() === 'Admin'">Admin Dashboard</a>
+    </div>
+
+    <div class="navbar-actions">
+      <a routerLink="/cart" routerLinkActive="active" class="nav-link cart-link">
+        🛒 Cart
+        <span class="cart-badge" *ngIf="(cartService.cartCount$ | async) as count">{{ count }}</span>
+      </a>
+      
+      <ng-container *ngIf="!authService.isLoggedIn()">
+        <a routerLink="/login" routerLinkActive="active" class="btn btn-outline">Log In</a>
+        <a routerLink="/register" class="btn btn-primary">Sign Up</a>
+      </ng-container>
+
+      <ng-container *ngIf="authService.isLoggedIn()">
+        <span class="nav-link" style="color: var(--text-muted); font-size: 0.9rem;">Hi, {{ authService.getUsername() }}</span>
+        <button (click)="logout()" class="btn btn-outline">Log Out</button>
+      </ng-container>
+    </div>
+  </div>
+</nav>

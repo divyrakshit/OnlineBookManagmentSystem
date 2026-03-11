@@ -1,0 +1,36 @@
+<div class="page-container">
+  <div class="header-section text-center">
+    <h1>Explore Our Collection</h1>
+    <p>Discover your next great read from our curated selection of books.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-state text-center">
+    <div class="spinner"></div>
+    <p>Loading books...</p>
+  </div>
+
+  <div *ngIf="error" class="error-state text-center">
+    <p class="error-text">{{ error }}</p>
+  </div>
+
+  <div *ngIf="!loading && !error" class="books-grid">
+    <div *ngFor="let book of books" class="book-card glass-panel">
+      <div class="book-image-container">
+        <!-- Use a placeholder if no image URL is provided -->
+        <img [src]="book.imageUrl || 'https://via.placeholder.com/300x450?text=No+Cover'" [alt]="book.title" class="book-cover">
+      </div>
+      <div class="book-info">
+        <h3 class="book-title">{{ book.title }}</h3>
+        <p class="book-author">By {{ book.author }}</p>
+        <div class="book-footer">
+          <span class="book-price">${{ book.price | number:'1.2-2' }}</span>
+          <a [routerLink]="['/books', book.id]" class="btn btn-primary btn-sm">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && books.length === 0" class="empty-state text-center">
+    <p>No books found in the collection.</p>
+  </div>
+</div>

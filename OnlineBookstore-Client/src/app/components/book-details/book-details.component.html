@@ -1,0 +1,46 @@
+<div class="page-container">
+  
+  <div class="back-nav">
+    <a routerLink="/books" class="back-link">
+      <span>←</span> Back to Collection
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="loading-state text-center">
+    <div class="spinner"></div>
+    <p>Loading book details...</p>
+  </div>
+
+  <div *ngIf="error" class="error-state text-center">
+    <p class="error-text">{{ error }}</p>
+    <a routerLink="/books" class="btn btn-outline" style="margin-top: 1rem;">Return to Library</a>
+  </div>
+
+  <div *ngIf="book" class="book-details-wrapper glass-panel">
+    <div class="book-cover-col">
+      <img [src]="book.imageUrl || 'https://via.placeholder.com/400x600?text=No+Cover'" [alt]="book.title" class="details-cover">
+    </div>
+    
+    <div class="book-info-col">
+      <h1 class="details-title">{{ book.title }}</h1>
+      <p class="details-author">By {{ book.author }}</p>
+      
+      <div class="price-section">
+        <span class="details-price">${{ book.price | number:'1.2-2' }}</span>
+      </div>
+      
+      <div class="details-description">
+        <h3>About this book</h3>
+        <p>{{ book.description || 'No description available for this book.' }}</p>
+      </div>
+      
+      <div class="action-section">
+        <button class="btn btn-primary btn-lg" (click)="addToCart()" [disabled]="addingToCart">
+          <span *ngIf="!addingToCart">🛒 Add to Cart</span>
+          <span *ngIf="addingToCart">Adding...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
